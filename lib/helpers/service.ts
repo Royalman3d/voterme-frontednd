@@ -1,4 +1,4 @@
-import type { Poll, PollOption } from "../../api/poll/types";
+import type { Poll, PollOption } from "../../services/poll/types";
 
 export function formatCloses(closesAt: string | null): string {
   if (!closesAt) return "No close date";
@@ -70,7 +70,7 @@ export function toLocalInput(iso: string | null): string {
   if (Number.isNaN(d.getTime())) return "";
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(
-    d.getHours(),
+    d.getHours()
   )}:${pad(d.getMinutes())}`;
 }
 

@@ -1,4 +1,4 @@
-import type { PrivateBallot } from "@/api/poll/privateBallot";
+import type { PrivateBallot } from "@/services/poll/privateBallot";
 
 export function dateMs(value: string | null | undefined): number | null {
   if (!value) return null;
@@ -8,7 +8,7 @@ export function dateMs(value: string | null | undefined): number | null {
 
 export function ballotAvailability(
   poll: PrivateBallot,
-  now: number,
+  now: number
 ): "open" | "scheduled" | "closed" | "unavailable" {
   const opens = dateMs(poll.opens_at);
   const closes = dateMs(poll.closes_at);

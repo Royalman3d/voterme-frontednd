@@ -1,7 +1,7 @@
 "use client";
 
-import { useSetAvatar, useUpdateProfile } from "@/api/user/hooks";
-import type { ProfileUpdate, UserProfile } from "@/api/user/types";
+import { useSetAvatar, useUpdateProfile } from "@/services/user/hooks";
+import type { ProfileUpdate, UserProfile } from "@/services/user/types";
 import Avatar from "@/components/ui/Avatar";
 import { ALLOWED_IMAGE_TYPES, MAX_IMAGE_BYTES } from "@/lib/data.poll";
 import { CameraIcon, CheckIcon, SpinnerGapIcon } from "@phosphor-icons/react";

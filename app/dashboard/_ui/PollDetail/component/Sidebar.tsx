@@ -12,7 +12,7 @@ import {
 } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 
-import type { Poll } from "@/api/poll/types";
+import type { Poll } from "@/services/poll/types";
 import { formatCloses, totalVotes } from "@/lib/helpers/service";
 import Link from "next/link";
 import { DASHBOARD_CARD } from "../../style";

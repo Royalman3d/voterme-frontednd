@@ -1,6 +1,6 @@
 "use client";
 
-import type { Poll } from "@/api/poll/types";
+import type { Poll } from "@/services/poll/types";
 import { formatCloses } from "@/lib/helpers/service";
 import Image from "next/image";
 import { useState } from "react";
@@ -27,9 +27,8 @@ function Banner({ poll }: { poll: Poll }) {
           loading="eager"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          className={`object-cover transition-opacity duration-500 ${
-            loaded ? "opacity-100" : "opacity-0"
-          }`}
+          className={`object-cover transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"
+            }`}
         />
       ) : (
         <>

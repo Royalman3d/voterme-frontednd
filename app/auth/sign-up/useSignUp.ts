@@ -3,13 +3,13 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-import { useMe, useSignup } from "@/api/auth/hooks";
+import { useMe, useSignup } from "@/services/auth/hooks";
 import {
   ConfirmationSchema,
   Errors,
   SessionSchema,
   SignupFormSchema,
-} from "@/api/auth/types";
+} from "@/services/auth/types";
 import { extractMessageSignup } from "@/lib/helpers/error";
 
 const GOOGLE_AUTH_URL = process.env.NEXT_PUBLIC_GOOGLE_AUTH_URL;
@@ -47,7 +47,7 @@ export function useSignUp() {
     setErrors((previous) =>
       previous[field] || previous.form
         ? { ...previous, [field]: undefined, form: undefined }
-        : previous,
+        : previous
     );
   };
 

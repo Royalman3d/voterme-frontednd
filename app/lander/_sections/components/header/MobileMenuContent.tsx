@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { EASE } from "@/styles/motion";
 
-import { useMyProfile } from "@/api/user/hooks";
+import { useMyProfile } from "@/services/user/hooks";
 import { HEADER_LINKS } from "./navigation";
 
 type MobileMenuContentProps = {

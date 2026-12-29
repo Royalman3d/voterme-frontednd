@@ -6,7 +6,7 @@ import {
   SparkleIcon,
 } from "@phosphor-icons/react";
 
-import { useMyPolls } from "@/api/poll/hooks";
+import { useMyPolls } from "@/services/poll/hooks";
 import Link from "next/link";
 
 const LIMIT = 100;

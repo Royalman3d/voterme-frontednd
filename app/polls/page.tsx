@@ -11,7 +11,7 @@ import {
   fetchFeedPage,
   fetchPriorityPoll,
   parsePriorityId,
-} from "@/api/poll/feed";
+} from "@/services/poll/feed";
 
 export const metadata: Metadata = {
   title: "Browse public polls | Voterme",

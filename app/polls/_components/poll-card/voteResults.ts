@@ -1,4 +1,4 @@
-import { type OptionResult, type Poll } from "@/api/poll/types";
+import { type OptionResult, type Poll } from "@/services/poll/types";
 
 export type VoteCheck = {
   voted: boolean;
@@ -17,14 +17,14 @@ export function getPublicResults(poll: Poll): OptionResult[] | null {
       ({ vote_count }) =>
         typeof vote_count === "number" &&
         Number.isSafeInteger(vote_count) &&
-        vote_count >= 0,
+        vote_count >= 0
     )
   )
     return null;
 
   const total = poll.options.reduce(
     (sum, option) => sum + option.vote_count!,
-    0,
+    0
   );
   if (!Number.isSafeInteger(total)) return null;
 
@@ -38,7 +38,7 @@ export function getPublicResults(poll: Poll): OptionResult[] | null {
 
 export function projectVote(
   snapshot: OptionResult[] | null,
-  optionId: string,
+  optionId: string
 ): OptionResult[] | null {
   if (!snapshot || !snapshot.some((row) => row.id === optionId)) return null;
 
@@ -57,8 +57,8 @@ export function projectVote(
 }
 
 export function decodeCheck(
-  data: import("@/api/poll/types").VoteCheck,
-  pollId: number,
+  data: import("@/services/poll/types").VoteCheck,
+  pollId: number
 ): VoteCheck | null {
   if (data === null) return { voted: false, optionId: null, results: [] };
   if (data.some((row) => row.poll_id !== pollId)) return null;

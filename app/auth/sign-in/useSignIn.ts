@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-import { useLogin, useMe } from "@/api/auth/hooks";
-import { SignInSchema } from "@/api/auth/types";
+import { useLogin, useMe } from "@/services/auth/hooks";
+import { SignInSchema } from "@/services/auth/types";
 import { extractMessageSignIn } from "@/lib/helpers/error";
 
 type Errors = {

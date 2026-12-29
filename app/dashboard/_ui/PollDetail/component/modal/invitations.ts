@@ -1,4 +1,4 @@
-import { CreateVoter } from "@/api/votes/types";
+import { CreateVoter } from "@/services/votes/types";
 /** Trim, drop empties, de-duplicate by identifier (case-insensitive). */
 export function cleanVoters(rows: { identifier: string; code?: string }[]) {
   const seen = new Set<string>();
@@ -42,7 +42,7 @@ export async function parseSpreadsheet(file: File) {
   if (rows.length === 0) throw new Error("No rows found in this file.");
   if (!("identifier" in rows[0])) {
     throw new Error(
-      'Missing required column "identifier". Add it to the first row of your sheet.',
+      'Missing required column "identifier". Add it to the first row of your sheet.'
     );
   }
   return rows.map((r) => ({ identifier: r.identifier, code: r.code ?? "" }));

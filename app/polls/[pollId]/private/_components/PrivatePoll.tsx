@@ -1,6 +1,6 @@
 "use client";
 
-import { PrivateBallot } from "@/api/poll/types";
+import { PrivateBallot } from "@/services/poll/types";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { ballotAvailability, dateMs, formatBallotDate } from "./ballotTime";

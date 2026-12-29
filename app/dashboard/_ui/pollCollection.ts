@@ -1,10 +1,10 @@
-import type { Poll } from "@/api/poll/types";
+import type { Poll } from "@/services/poll/types";
 import { TAB_TO_STATUSES, type Tab } from "./tabs";
 
 export function pollCollection<T extends Pick<Poll, "status" | "title">>(
   polls: readonly T[],
   tab: Tab,
-  search = "",
+  search = ""
 ) {
   const counts: Record<Tab, number> = {
     All: polls.length,

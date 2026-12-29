@@ -3,7 +3,7 @@ import {
   PollCreateSchema,
   type Poll,
   type PollUpdate,
-} from "@/api/poll/types";
+} from "@/services/poll/typestypes";
 import { isAxiosError } from "axios";
 import z from "zod";
 export type FormState = {
@@ -35,7 +35,7 @@ export const dateField = z
   .string()
   .refine(
     (value) => !value || Number.isFinite(Date.parse(value)),
-    "Enter a valid date.",
+    "Enter a valid date."
   );
 // Form-specific constraints extend the existing API schemas. The form uses
 // local dates and editable option rows; the API receives the shared DTOs.
@@ -65,7 +65,7 @@ export const formSchema = PollCreateSchema.pick({
           label: CreatePollOptionSchema.shape.label
             .trim()
             .min(1, "Fill in every option."),
-        }),
+        })
       )
       .min(2, "Add at least two options."),
     opensAt: dateField,
@@ -123,7 +123,7 @@ export function tags(value: string) {
       value
         .split(",")
         .map((tag) => tag.trim().toLowerCase())
-        .filter(Boolean),
+        .filter(Boolean)
     ),
   ];
 }

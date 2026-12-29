@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useMyProfile } from "@/api/user/hooks";
+import { useMyProfile } from "@/services/user/hooks";
 import { EASE } from "@/styles/motion";
 import { errorMessage } from "../error";
 import ProfileForm from "./components/ProfileForm";

@@ -1,7 +1,7 @@
 "use client";
-import type { Poll } from "@/api/poll/types";
-import { useVoterRoll } from "@/api/votes/hooks";
-import { RollStatus, VoterRoll } from "@/api/votes/types";
+import type { Poll } from "@/services/poll/types";
+import { useVoterRoll } from "@/services/votes/hooks";
+import { RollStatus, VoterRoll } from "@/services/votes/types";
 import {
   CheckIcon,
   CopyIcon,
@@ -196,11 +196,10 @@ function VoterRollTab({ poll }: { poll: Poll }) {
                 type="button"
                 aria-pressed={statusFilter === status}
                 onClick={() => setStatusFilter(status)}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold capitalize transition ${
-                  statusFilter === status
+                className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold capitalize transition ${statusFilter === status
                     ? "bg-white text-ink shadow-xs"
                     : "text-muted hover:text-ink"
-                }`}
+                  }`}
               >
                 {status}
               </button>
@@ -239,7 +238,7 @@ function VoterRollTab({ poll }: { poll: Poll }) {
           {filteredEntries.map((entry) => {
             const badge =
               VOTER_STATUS_BADGE[
-                entry.voted ? "voted" : entry.status || "pending"
+              entry.voted ? "voted" : entry.status || "pending"
               ];
             const isCopied = copiedId === entry.identifier;
             return (

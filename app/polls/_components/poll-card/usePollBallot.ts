@@ -1,8 +1,8 @@
 "use client";
 
-import type { OptionResult, Poll } from "@/api/poll/types";
-import { queryKeys } from "@/api/queryKeys";
-import { useCheckVote, useVoteOption } from "@/api/votes/hooks";
+import type { OptionResult, Poll } from "@/services/poll/types";
+import { queryKeys } from "@/services/queryKeys";
+import { useCheckVote, useVoteOption } from "@/services/votes/hooks";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 import {
@@ -25,7 +25,7 @@ let nextAttempt = 0;
 export function usePollBallot(
   poll: Poll,
   shouldCheckVote: boolean,
-  viewerKey: string,
+  viewerKey: string
 ) {
   const queryClient = useQueryClient();
   const receiptKey = queryKeys.votes.receipt(poll.id, viewerKey);
@@ -50,7 +50,7 @@ export function usePollBallot(
   const mutation = useVoteOption();
   const known = useMemo(
     () => (check.data !== undefined ? decodeCheck(check.data, poll.id) : null),
-    [check.data, poll.id],
+    [check.data, poll.id]
   );
 
   const publicResults = useMemo(() => getPublicResults(poll), [poll]);
@@ -60,11 +60,11 @@ export function usePollBallot(
   const locallyClosed = receipt?.phase === "closed";
 
   const selected = known?.voted
-    ? (known.optionId ??
-      (receipt?.phase === "confirmed" ? receipt.optionId : null))
+    ? known.optionId ??
+      (receipt?.phase === "confirmed" ? receipt.optionId : null)
     : receipt && (receipt.phase === "confirmed" || pending || uncertain)
-      ? receipt.optionId
-      : null;
+    ? receipt.optionId
+    : null;
 
   // Do not make someone wait for an initial status check to vote.
   // The backend remains responsible for eligibility and one vote per voter.
@@ -178,35 +178,35 @@ export function usePollBallot(
   const checkedResults = useMemo(() => {
     const optionIds = new Set(poll.options.map((option) => option.id));
     return (known?.voted ? known.results : []).filter((row) =>
-      optionIds.has(row.id),
+      optionIds.has(row.id)
     );
   }, [known, poll.options]);
 
   const projection =
     !uncertain && (pending || receipt?.phase === "confirmed")
-      ? (receipt?.projection ?? null)
+      ? receipt?.projection ?? null
       : null;
   const isProjected = checkedResults.length === 0 && projection !== null;
   const visibleRows =
     checkedResults.length > 0
       ? checkedResults
-      : (projection ??
+      : projection ??
         // Keep public live counts behind the choice until a vote is submitted.
         // A publicly readable closed tally may be shown immediately.
-        (poll.status === "closed" || voted ? (publicResults ?? []) : []));
+        (poll.status === "closed" || voted ? publicResults ?? [] : []);
   const displayResults = new Map(visibleRows.map((row) => [row.id, row]));
   const showCounts = displayResults.size > 0;
   const awaitingResults =
     !showCounts && (pending || (voted && check.isFetching));
   const reportedTotal = visibleRows.find(
-    (row) => row.total_votes != null,
+    (row) => row.total_votes != null
   )?.total_votes;
   const total =
     reportedTotal ??
     (showCounts && poll.options.every((option) => displayResults.has(option.id))
       ? [...displayResults.values()].reduce(
           (sum, row) => sum + row.vote_count,
-          0,
+          0
         )
       : null);
 

@@ -5,8 +5,8 @@ import {
   fetchPriorityPoll,
   type FeedPage,
   type FeedPoll,
-} from "@/api/poll/feed";
-import { queryKeys } from "@/api/queryKeys";
+} from "@/services/poll/feed";
+import { queryKeys } from "@/services/queryKeys";
 import { PollCardSkeleton } from "@/components/skeletons/PollCardSkeleton";
 import { POLL_CATEGORIES } from "@/lib/data.poll";
 import { withStatus } from "@/lib/pollStatus";

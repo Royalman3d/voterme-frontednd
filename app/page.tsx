@@ -1,6 +1,6 @@
 "use client";
 
-import { useMe } from "@/api/auth/hooks";
+import { useMe } from "@/services/auth/hooks";
 import { SpinnerGapIcon } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";

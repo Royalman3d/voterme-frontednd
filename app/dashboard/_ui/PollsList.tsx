@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { pollCollection } from "./pollCollection";
 
-import { useDeletePoll, useMyPolls } from "@/api/poll/hooks";
+import { useDeletePoll, useMyPolls } from "@/services/poll/hooks";
 import DeletePollAction from "@/components/dashboard/forms/DeletePollAction";
 import { PollRow } from "@/components/dashboard/lists/PollRow";
 import dynamic from "next/dynamic";
@@ -148,11 +148,10 @@ export function PollsList({ create = false }: { create?: boolean } = {}) {
                   type="button"
                   onClick={() => setTab(t)}
                   aria-pressed={active}
-                  className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition ${
-                    active
+                  className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition ${active
                       ? "bg-forestTint text-forest shadow-[inset_0_0_0_1px_#dce9dc]"
                       : "text-muted hover:bg-surface hover:text-ink"
-                  }`}
+                    }`}
                 >
                   {t}
                   <span className="ml-1.5 text-[11px] tabular-nums text-soft">

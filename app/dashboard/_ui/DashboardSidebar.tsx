@@ -1,5 +1,5 @@
 "use client";
-import { useMyProfile } from "@/api/user/hooks";
+import { useMyProfile } from "@/services/user/hooks";
 import Avatar from "@/components/ui/Avatar";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { PlusIcon, SignOutIcon, XIcon } from "@phosphor-icons/react";
@@ -47,18 +47,16 @@ export function DashboardSidebar({
           href={item.to}
           onClick={onNavigate}
           aria-current={active ? "page" : undefined}
-          className={`group flex items-center gap-3 rounded-xl px-3.5 py-3 text-[13px] font-semibold transition-all duration-200 ${
-            active
+          className={`group flex items-center gap-3 rounded-xl px-3.5 py-3 text-[13px] font-semibold transition-all duration-200 ${active
               ? "bg-[#e8f0e9] text-forest shadow-[inset_3px_0_0_#1a4d2e]"
               : "text-[#737b72] hover:bg-white hover:text-ink"
-          }`}
+            }`}
         >
           <Icon
-            className={`h-4.25 w-4.25 shrink-0 ${
-              active
+            className={`h-4.25 w-4.25 shrink-0 ${active
                 ? "text-forest"
                 : "text-[#929a90] group-hover:text-[#526653]"
-            }`}
+              }`}
           />
           <span>{item.label}</span>
           {active && (

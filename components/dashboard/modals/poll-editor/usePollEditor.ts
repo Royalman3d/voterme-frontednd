@@ -1,14 +1,14 @@
 "use client";
 
-import { useCreatePoll, useUpdatePoll } from "@/api/poll/hooks";
+import { useCreatePoll, useUpdatePoll } from "@/services/poll/hookshooks";
 import {
   PollCreateSchema,
   PollUpdateSchema,
   type Poll,
   type PollCreate,
   type PollUpdate,
-} from "@/api/poll/types";
-import { useDeleteImage, useUploadImage } from "@/api/uploads/hooks";
+} from "@/services/poll/typestypes";
+import { useDeleteImage, useUploadImage } from "@/services/uploads/hookshooks";
 import { MAX_IMAGE_BYTES, POLL_CATEGORIES } from "@/lib/data.poll";
 import { getErrorMessage } from "@/lib/helpers/error";
 import { useEffect, useId, useRef, useState } from "react";
@@ -112,7 +112,7 @@ export function usePollEditor({ poll, onSaved, onClose }: Omit<Props, "open">) {
     try {
       if (await cleanup(null)) {
         setServerError(
-          "Couldn’t remove an unused upload. Try closing again, or leave without deleting it.",
+          "Couldn’t remove an unused upload. Try closing again, or leave without deleting it."
         );
         setWarning("Unused uploads can be cleaned up on the server.");
         return;
@@ -131,7 +131,9 @@ export function usePollEditor({ poll, onSaved, onClose }: Omit<Props, "open">) {
     }
     if (file.size === 0 || file.size > MAX_IMAGE_BYTES) {
       setServerError(
-        `Choose a non-empty image under ${(MAX_IMAGE_BYTES / 1048576).toFixed(0)} MB.`,
+        `Choose a non-empty image under ${(MAX_IMAGE_BYTES / 1048576).toFixed(
+          0
+        )} MB.`
       );
       return;
     }
@@ -144,13 +146,13 @@ export function usePollEditor({ poll, onSaved, onClose }: Omit<Props, "open">) {
       setWarning(
         (await cleanup(data.public_id))
           ? "The new cover is ready. A previous unused upload could not be removed."
-          : "",
+          : ""
       );
     } catch (error) {
       setServerError(
         error instanceof z.ZodError
           ? "The upload response did not contain a valid URL and public ID."
-          : getErrorMessage(error),
+          : getErrorMessage(error)
       );
     } finally {
       finish();
@@ -165,7 +167,7 @@ export function usePollEditor({ poll, onSaved, onClose }: Omit<Props, "open">) {
       setWarning(
         (await cleanup(null))
           ? "Cover removed from the form. An unused upload could not be deleted."
-          : "",
+          : ""
       );
     } finally {
       finish();
@@ -186,7 +188,7 @@ export function usePollEditor({ poll, onSaved, onClose }: Omit<Props, "open">) {
       requestAnimationFrame(() =>
         dialog.current
           ?.querySelector<HTMLElement>('[aria-invalid="true"]')
-          ?.focus(),
+          ?.focus()
       );
       return;
     }
@@ -204,7 +206,7 @@ export function usePollEditor({ poll, onSaved, onClose }: Omit<Props, "open">) {
       requestAnimationFrame(() =>
         dialog.current
           ?.querySelector<HTMLElement>('[aria-invalid="true"]')
-          ?.focus(),
+          ?.focus()
       );
       return;
     }
@@ -254,7 +256,7 @@ export function usePollEditor({ poll, onSaved, onClose }: Omit<Props, "open">) {
       if (uncertain(error)) {
         if (activeImage.current) protectedIds.current.add(activeImage.current);
         setServerError(
-          "Couldn’t confirm the save. Check your polls before retrying to avoid duplicate ballots.",
+          "Couldn’t confirm the save. Check your polls before retrying to avoid duplicate ballots."
         );
       } else {
         setServerError(getErrorMessage(error));

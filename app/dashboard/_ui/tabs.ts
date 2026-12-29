@@ -1,4 +1,4 @@
-import type { PollStatus } from "@/api/poll/types";
+import type { PollStatus } from "@/services/poll/types";
 import {
   ChartBarHorizontalIcon,
   GearSixIcon,

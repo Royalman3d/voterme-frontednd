@@ -1,4 +1,4 @@
-import type { Poll } from "@/api/poll/types";
+import type { Poll } from "@/services/poll/types";
 import { dateLabel } from "@/lib/helpers/service";
 import { ClockIcon, DetectiveIcon, UserIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";

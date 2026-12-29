@@ -1,4 +1,4 @@
-import type { Poll, PollStatus } from "@/api/poll/types";
+import type { Poll, PollStatus } from "@/services/poll/typestypes";
 type Schedule = Pick<Poll, "opens_at" | "closes_at" | "status">;
 export function effectiveStatus(p: Schedule, now: number): PollStatus {
   if (p.status === "draft" || p.status === "archived" || p.status === "closed")

@@ -1,6 +1,6 @@
 "use client";
 
-import type { PrivateBallot } from "@/api/poll/types";
+import type { PrivateBallot } from "@/services/poll/types";
 import { ShieldCheckIcon } from "@phosphor-icons/react";
 
 import { DetailRow } from "./DetailRow";

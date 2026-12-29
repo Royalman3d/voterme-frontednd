@@ -1,5 +1,5 @@
 "use client";
-import type { Poll } from "@/api/poll/types";
+import type { Poll } from "@/services/poll/typestypes";
 import { useEffect, useState } from "react";
 export function usePollClock(polls: readonly Poll[]) {
   const [now, setNow] = useState<number | null>(null);
@@ -8,7 +8,7 @@ export function usePollClock(polls: readonly Poll[]) {
     ...polls
       .flatMap((p) => [p.opens_at, p.closes_at])
       .map((v) => (v ? Date.parse(v) : NaN))
-      .filter((t) => t > (now ?? 0)),
+      .filter((t) => t > (now ?? 0))
   );
   useEffect(() => {
     const current = Date.now();
@@ -17,11 +17,11 @@ export function usePollClock(polls: readonly Poll[]) {
       now === null
         ? window.setTimeout(tick, 0)
         : Number.isFinite(next)
-          ? window.setTimeout(
-              tick,
-              Math.min(2147483647, Math.max(0, next - current) + 5),
-            )
-          : undefined;
+        ? window.setTimeout(
+            tick,
+            Math.min(2147483647, Math.max(0, next - current) + 5)
+          )
+        : undefined;
     window.addEventListener("focus", tick);
     return () => {
       clearTimeout(timer);

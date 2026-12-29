@@ -1,7 +1,7 @@
 "use client";
 
-import { useRegisterVoter } from "@/api/votes/hooks";
-import { VoterRoll } from "@/api/votes/types";
+import { useRegisterVoter } from "@/services/votes/hooks";
+import { VoterRoll } from "@/services/votes/types";
 import { getErrorMessage } from "@/lib/helpers/error";
 import {
   CheckIcon,
@@ -117,8 +117,8 @@ function InvitationEditor({ open, onClose, pollId, onRegistered }: Props) {
           res.voters.map((v) => [
             v.identifier,
             res.generated_codes?.[v.identifier] ??
-              supplied.get(v.identifier.toLowerCase()) ??
-              "",
+            supplied.get(v.identifier.toLowerCase()) ??
+            "",
           ]),
         ),
       );
@@ -272,11 +272,10 @@ function InvitationEditor({ open, onClose, pollId, onRegistered }: Props) {
                     key={key}
                     type="button"
                     onClick={() => setMode(key)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-[11px] font-semibold transition ${
-                      mode === key
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-[11px] font-semibold transition ${mode === key
                         ? "bg-white text-ink shadow-xs"
                         : "text-muted hover:text-ink"
-                    }`}
+                      }`}
                   >
                     <Icon className="h-3 w-3" />
                     {label}
@@ -347,11 +346,10 @@ function InvitationEditor({ open, onClose, pollId, onRegistered }: Props) {
                       setDragging(false);
                       handleFile(e.dataTransfer.files?.[0]);
                     }}
-                    className={`rounded-xl border border-dashed px-6 py-8 text-center transition ${
-                      dragging
+                    className={`rounded-xl border border-dashed px-6 py-8 text-center transition ${dragging
                         ? "border-forest bg-forestTint"
                         : "border-line bg-surface/60"
-                    }`}
+                      }`}
                   >
                     <div className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-forestTint text-[#386447]">
                       <FileIcon className="h-4 w-4" />

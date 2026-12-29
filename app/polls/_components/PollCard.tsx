@@ -1,4 +1,4 @@
-import type { Poll } from "@/api/poll/types";
+import type { Poll } from "@/services/poll/types";
 import {
   PollBallotPreview,
   PollCardFrame,

@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 
-import { requestPasswordReset, resetPassword } from "@/api/auth/recovery";
+import { requestPasswordReset, resetPassword } from "@/services/auth/recovery";
 import { FormField } from "@/components/auth/FormField";
 import { PasswordField } from "@/components/auth/PasswordField";
 

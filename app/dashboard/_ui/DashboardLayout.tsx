@@ -1,6 +1,6 @@
 "use client";
-import { useLogout } from "@/api/auth/hooks";
-import { useMyProfile } from "@/api/user/hooks";
+import { useLogout } from "@/services/auth/hooks";
+import { useMyProfile } from "@/services/user/hooks";
 import { GearSixIcon, ListIcon, SquaresFourIcon } from "@phosphor-icons/react";
 import { isAxiosError } from "axios";
 import Link from "next/link";

@@ -1,5 +1,5 @@
-import { PollStatus } from "@/api/poll/types";
-import { RollStatus } from "@/api/votes/types";
+import { PollStatus } from "@/services/poll/types";
+import { RollStatus } from "@/services/votes/types";
 
 export const STATUS_PILL: Record<
   PollStatus,

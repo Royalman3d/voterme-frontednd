@@ -1,8 +1,8 @@
 "use client";
 
-import { privateRequestError } from "@/api/poll/error";
-import { unlockPrivateBallot } from "@/api/poll/privateBallot";
-import type { PrivateBallot, PrivatePollPasskeys } from "@/api/poll/types";
+import { privateRequestError } from "@/services/poll/error";
+import { unlockPrivateBallot } from "@/services/poll/privateBallot";
+import type { PrivateBallot, PrivatePollPasskeys } from "@/services/poll/types";
 import {
   EyeIcon,
   EyeSlashIcon,

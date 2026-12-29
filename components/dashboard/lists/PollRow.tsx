@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import type { Poll } from "@/api/poll/types";
+import type { Poll } from "@/services/poll/typestypes";
 import { STATUS_PILL } from "@/app/dashboard/_ui/style";
 import { formatCloses, totalVotes } from "@/lib/helpers/service";
 import { STATUS_LABEL } from "@/lib/types";
@@ -29,7 +29,7 @@ export function PollRow({
   const votes =
     poll.total_votes ??
     (poll.options?.length &&
-    poll.options.every((option) => option.vote_count != null)
+      poll.options.every((option) => option.vote_count != null)
       ? totalVotes(poll)
       : null);
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { useMe } from "@/api/auth/hooks";
-import type { Poll } from "@/api/poll/types";
+import { useMe } from "@/services/auth/hooks";
+import type { Poll } from "@/services/poll/types";
 import { CircleNotchIcon, UserIcon } from "@phosphor-icons/react";
 import { isAxiosError } from "axios";
 import Link from "next/link";

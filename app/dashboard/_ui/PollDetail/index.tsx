@@ -1,6 +1,6 @@
 "use client";
-import { useMe } from "@/api/auth/hooks";
-import { usePoll } from "@/api/poll/hooks";
+import { useMe } from "@/services/auth/hooks";
+import { usePoll } from "@/services/poll/hooks";
 import { formatOpens } from "@/lib/helpers/service";
 import {
   ArrowLeftIcon,
@@ -250,9 +250,8 @@ export function PollDetail() {
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => setActiveTab(tab.key)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`relative inline-flex shrink-0 items-center gap-2 px-4 py-3 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest/30 ${
-                  isActive ? "text-forest" : "text-muted hover:text-ink"
-                }`}
+                className={`relative inline-flex shrink-0 items-center gap-2 px-4 py-3 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest/30 ${isActive ? "text-forest" : "text-muted hover:text-ink"
+                  }`}
               >
                 <Icon className="h-4 w-4" />
                 {tab.label}

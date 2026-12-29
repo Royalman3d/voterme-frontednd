@@ -1,5 +1,5 @@
 "use client";
-import { useDefaultPoll } from "@/api/poll/hooks";
+import { useDefaultPoll } from "@/services/poll/hooks";
 import { PollCardHeader } from "@/app/polls/_components/poll-card/CardParts";
 import { PollBallot } from "@/app/polls/_components/poll-card/PollBallot";
 import Link from "next/link";

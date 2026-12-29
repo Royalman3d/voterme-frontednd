@@ -1,8 +1,8 @@
 "use client";
 
-import { privateRequestError, voteOutcomeUncertain } from "@/api/poll/error";
-import { submitPrivateVote } from "@/api/poll/privateBallot";
-import type { PrivateBallot } from "@/api/poll/types";
+import { privateRequestError, voteOutcomeUncertain } from "@/services/poll/error";
+import { submitPrivateVote } from "@/services/poll/privateBallot";
+import type { PrivateBallot } from "@/services/poll/types";
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -155,18 +155,16 @@ export default function BallotStage({
                 Private ballot
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
-                  hasVoted || availability === "open"
+                className={`inline-flex items-center gap-1.5 text-xs font-semibold ${hasVoted || availability === "open"
                     ? "text-forest"
                     : "text-stone-600"
-                }`}
+                  }`}
               >
                 <span
-                  className={`size-1.5 rounded-full ${
-                    hasVoted || availability === "open"
+                  className={`size-1.5 rounded-full ${hasVoted || availability === "open"
                       ? "bg-forest"
                       : "bg-stone-400"
-                  }`}
+                    }`}
                   aria-hidden="true"
                 />
                 {hasVoted
@@ -242,19 +240,17 @@ export default function BallotStage({
                     return (
                       <label
                         key={option.id}
-                        className={`group relative flex min-h-17 items-center gap-3.5 rounded-xl border px-4 py-4 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-forest/50 has-focus-visible:ring-offset-2 sm:gap-4 sm:px-5 ${
-                          selected
+                        className={`group relative flex min-h-17 items-center gap-3.5 rounded-xl border px-4 py-4 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-forest/50 has-focus-visible:ring-offset-2 sm:gap-4 sm:px-5 ${selected
                             ? "border-forest bg-[#edf4ed]"
                             : "border-stone-200 bg-white"
-                        } ${
-                          confirming || isVoting || blocked
+                          } ${confirming || isVoting || blocked
                             ? selected
                               ? "cursor-default"
                               : "cursor-not-allowed opacity-60"
                             : selected
                               ? "cursor-pointer"
                               : "cursor-pointer hover:border-stone-400 hover:bg-stone-50"
-                        }`}
+                          }`}
                       >
                         <input
                           type="radio"
@@ -270,11 +266,10 @@ export default function BallotStage({
 
                         <span
                           aria-hidden="true"
-                          className={`grid size-5.5 shrink-0 place-items-center rounded-full border-[1.5px] ${
-                            selected
+                          className={`grid size-5.5 shrink-0 place-items-center rounded-full border-[1.5px] ${selected
                               ? "border-forest bg-forest"
                               : "border-stone-400 bg-white"
-                          }`}
+                            }`}
                         >
                           {selected && (
                             <CheckIcon
@@ -285,11 +280,10 @@ export default function BallotStage({
                         </span>
 
                         <span
-                          className={`min-w-0 flex-1 wrap-break-word text-[15px] leading-relaxed sm:text-base ${
-                            selected
+                          className={`min-w-0 flex-1 wrap-break-word text-[15px] leading-relaxed sm:text-base ${selected
                               ? "font-semibold text-forest-deep"
                               : "font-semibold text-stone-800"
-                          }`}
+                            }`}
                         >
                           {option.label}
                         </span>

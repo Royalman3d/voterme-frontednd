@@ -5,7 +5,7 @@ import { PlusIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { useDeletePoll, useMyPolls } from "@/api/poll/hooks";
+import { useDeletePoll, useMyPolls } from "@/services/poll/hooks";
 import DeletePollAction from "@/components/dashboard/forms/DeletePollAction";
 import { PollRow } from "@/components/dashboard/lists/PollRow";
 import Stat from "@/components/dashboard/StatCard";
@@ -136,9 +136,8 @@ export function Overview() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dce9dc] bg-forestTint px-3 py-1.5 text-[10px] font-semibold tracking-normal text-[#386447]">
             <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                counts.Live > 0 ? "bg-[#4f9361]" : "bg-soft"
-              }`}
+              className={`h-1.5 w-1.5 rounded-full ${counts.Live > 0 ? "bg-[#4f9361]" : "bg-soft"
+                }`}
             />
 
             {counts.Live === 0
@@ -249,11 +248,10 @@ export function Overview() {
                     type="button"
                     onClick={() => setTab(t)}
                     aria-pressed={active}
-                    className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition ${
-                      active
+                    className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition ${active
                         ? "bg-forestTint text-forest shadow-[inset_0_0_0_1px_#dce9dc]"
                         : "text-muted hover:bg-surface hover:text-ink"
-                    }`}
+                      }`}
                   >
                     {t}
 

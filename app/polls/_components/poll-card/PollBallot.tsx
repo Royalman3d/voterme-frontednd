@@ -1,6 +1,6 @@
 "use client";
 
-import type { Poll } from "@/api/poll/types";
+import type { Poll } from "@/services/poll/types";
 import {
   CheckIcon,
   CircleNotchIcon,
@@ -87,11 +87,10 @@ export function PollBallot({
               const marker = (
                 <span
                   aria-hidden="true"
-                  className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border font-mono text-[11px] ${
-                    chosen
+                  className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border font-mono text-[11px] ${chosen
                       ? "border-forest bg-forest text-white"
                       : "border-stone-200 bg-stone-50 text-stone-500 group-hover:border-forest group-hover:text-forest"
-                  }`}
+                    }`}
                 >
                   {chosen ? (
                     uncertain ? (
@@ -126,11 +125,10 @@ export function PollBallot({
                     </button>
                   ) : (
                     <div
-                      className={`rounded-xl border px-3.5 py-3.5 ${
-                        chosen
+                      className={`rounded-xl border px-3.5 py-3.5 ${chosen
                           ? "border-forest/25 bg-forestTint text-forest"
                           : "border-stone-200 bg-stone-50/60 text-stone-700"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-3">
                         {marker}
@@ -236,9 +234,9 @@ export function PollBallot({
         </div>
 
         {voted &&
-        !pending &&
-        !check.isFetching &&
-        (isProjected || !showCounts || check.isError) ? (
+          !pending &&
+          !check.isFetching &&
+          (isProjected || !showCounts || check.isError) ? (
           <button
             type="button"
             onClick={() => void check.refetch()}

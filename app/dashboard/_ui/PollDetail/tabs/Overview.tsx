@@ -1,10 +1,10 @@
 "use client";
 
-import type { Poll } from "@/api/poll/types";
+import type { Poll } from "@/services/poll/types";
 import { formatOpens, optionVotes, totalVotes } from "@/lib/helpers/service";
 import { EASE } from "@/styles/motion";
 import { TrophyIcon } from "@phosphor-icons/react";
-import {motion} from "motion/react";
+import { motion } from "motion/react";
 import { useMemo } from "react";
 import { DASHBOARD_CARD } from "../../style";
 
@@ -75,20 +75,18 @@ function OverviewTab({ poll }: { poll: Poll }) {
               return (
                 <li
                   key={option.id ?? index}
-                  className={`rounded-xl border p-3.5 transition-colors sm:p-4 ${
-                    isLeading
+                  className={`rounded-xl border p-3.5 transition-colors sm:p-4 ${isLeading
                       ? "border-[#dce9dc] bg-forestTint/40"
                       : "border-line/70 bg-surface/40"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 flex-1 items-start gap-2.5">
                       <span
-                        className={`mt-px grid h-6 w-6 shrink-0 place-items-center rounded-lg text-[10px] font-semibold ${
-                          isLeading
+                        className={`mt-px grid h-6 w-6 shrink-0 place-items-center rounded-lg text-[10px] font-semibold ${isLeading
                             ? "bg-forest text-white"
                             : "bg-forestTint text-[#386447]"
-                        }`}
+                          }`}
                       >
                         {String.fromCharCode(65 + (index % 26))}
                       </span>
@@ -126,9 +124,8 @@ function OverviewTab({ poll }: { poll: Poll }) {
                       initial={{ width: 0 }}
                       animate={{ width: `${pct}%` }}
                       transition={{ duration: 0.65, ease: EASE }}
-                      className={`h-full rounded-full ${
-                        isLeading ? "bg-forest" : "bg-[#5a8f6b]"
-                      }`}
+                      className={`h-full rounded-full ${isLeading ? "bg-forest" : "bg-[#5a8f6b]"
+                        }`}
                     />
                   </div>
                 </li>
