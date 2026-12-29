@@ -1,4 +1,4 @@
-import type { Poll, PollOption } from "../../services/poll/types";
+import type { Poll, PollOption } from "@/services/poll/types";
 
 export function formatCloses(closesAt: string | null): string {
   if (!closesAt) return "No close date";

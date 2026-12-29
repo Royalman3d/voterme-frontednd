@@ -1,14 +1,14 @@
 "use client";
 
-import { useCreatePoll, useUpdatePoll } from "@/services/poll/hookshooks";
+import { useCreatePoll, useUpdatePoll } from "@/services/poll/hooks";
 import {
   PollCreateSchema,
   PollUpdateSchema,
   type Poll,
   type PollCreate,
   type PollUpdate,
-} from "@/services/poll/typestypes";
-import { useDeleteImage, useUploadImage } from "@/services/uploads/hookshooks";
+} from "@/services/poll/types";
+import { useDeleteImage, useUploadImage } from "@/services/uploads/hooks";
 import { MAX_IMAGE_BYTES, POLL_CATEGORIES } from "@/lib/data.poll";
 import { getErrorMessage } from "@/lib/helpers/error";
 import { useEffect, useId, useRef, useState } from "react";

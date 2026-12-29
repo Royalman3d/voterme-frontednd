@@ -3,7 +3,7 @@ import {
   PollCreateSchema,
   type Poll,
   type PollUpdate,
-} from "@/services/poll/typestypes";
+} from "@/services/poll/types";
 import { isAxiosError } from "axios";
 import z from "zod";
 export type FormState = {

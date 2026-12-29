@@ -1,5 +1,5 @@
 "use client";
-import type { Poll } from "@/services/poll/typestypes";
+import type { Poll } from "@/services/poll/types";
 import { useEffect, useState } from "react";
 export function usePollClock(polls: readonly Poll[]) {
   const [now, setNow] = useState<number | null>(null);

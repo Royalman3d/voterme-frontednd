@@ -4,6 +4,7 @@ import Section from "@/components/ui/Section";
 import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 import { secondary } from "./model";
 import type { Editor } from "./usePollEditor";
+
 export function Options({
   form,
   errors,
@@ -78,7 +79,7 @@ export function Options({
           onClick={() =>
             setField("options", [
               ...form.options,
-              { key: nextKey.current++, label: "" },
+              { key: nextKey.current+1, label: "" },
             ])
           }
         >

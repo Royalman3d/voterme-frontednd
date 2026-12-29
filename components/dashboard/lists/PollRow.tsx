@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import type { Poll } from "@/services/poll/typestypes";
+import type { Poll } from "@/services/poll/types";
 import { STATUS_PILL } from "@/app/dashboard/_ui/style";
 import { formatCloses, totalVotes } from "@/lib/helpers/service";
 import { STATUS_LABEL } from "@/lib/types";
